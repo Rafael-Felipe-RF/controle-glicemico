@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="theme-color" content="#0f766e">
+    <meta name="description" content="Sistema de acompanhamento e registro diário de glicemia para o mês de dezembro.">
+    <title>Controle Glicêmico - Dezembro</title>
+    
+    <!-- Folha de estilos principal -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Biblioteca SheetJS (xlsx) via CDN oficial para exportação em Excel -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js" defer></script>
+    
+    <!-- Lógica principal da aplicação -->
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- Cabeçalho da aplicação -->
+    <header class="app-header">
+        <div class="container header-content">
+            <div class="title-group">
+                <h1>Controle Glicêmico - Dezembro</h1>
+                <p class="subtitle">Acompanhamento diário • Salvamento automático</p>
+            </div>
+            <div class="status-badge" id="save-status" aria-live="polite">
+                <span class="status-dot"></span>
+                <span class="status-text">Pronto</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo principal -->
+    <main class="container main-content">
+        <!-- Resumo rápido de preenchimento -->
+        <section class="summary-bar" aria-label="Resumo do mês">
+            <div class="summary-info">
+                <span>Dias com registros: <strong id="filled-days-count">0</strong> / 31</span>
+                <span class="legend">
+                    <span class="legend-item"><i class="dot filled"></i> Preenchido</span>
+                    <span class="legend-item"><i class="dot empty"></i> Vazio</span>
+                </span>
+            </div>
+            <button type="button" id="btn-clear" class="btn btn-danger-outline" aria-label="Limpar todos os registros">
+                Limpar registros
+            </button>
+        </section>
+
+        <!-- Container da tabela responsiva com cabeçalho fixo -->
+        <section class="table-wrapper" aria-label="Tabela de registros glicêmicos">
+            <table id="glucose-table" class="glucose-table">
+                <thead>
+                    <tr>
+                        <th scope="col" class="col-day">Dia</th>
+                        <th scope="col">Jejum</th>
+                        <th scope="col">A. Almoço</th>
+                        <th scope="col">D. Almoço</th>
+                        <th scope="col">A. Jantar</th>
+                        <th scope="col">D. Jantar</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <!-- As 31 linhas serão geradas dinamicamente pelo JavaScript -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Área de ação principal no final da página -->
+        <section class="actions-footer">
+            <button type="button" id="btn-share-excel" class="btn btn-primary-large">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+                    <polyline points="16 6 12 2 8 6"/>
+                    <line x1="12" y1="2" x2="12" y2="15"/>
+                </svg>
+                <span>Compartilhar planilha Excel</span>
+            </button>
+            <p class="helper-text">
+                Gera o arquivo <strong>Controle_Glicemico_Dezembro.xlsx</strong> para envio via WhatsApp, e-mail ou download direto.
+            </p>
+        </section>
+    </main>
+
+    <!-- Notificação flutuante (Toast) para feedback de erros ou ações -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
